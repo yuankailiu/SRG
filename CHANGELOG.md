@@ -10,6 +10,8 @@ and uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Fixed
 - `submit_split_jobs.py` accepts a format spec in the `{path}` placeholder of the job name, e.g. `a{path:03d}` for
   the zero-padded LAVAS prefixes.
+- `time_series` only uses the `.zip` files in `GSLC_granules/`; another file there (e.g. `gslc_jobs_summary.json`)
+  made the job fail.
 
 ## [0.5.0]
 ### Added
