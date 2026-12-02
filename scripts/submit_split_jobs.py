@@ -156,8 +156,8 @@ def main():
     for job in jobs:
         spath, start, end, process, tbaseline, pbaseline, aoi, name = job.split(';')
         path = int(spath)
-        # name may hold the full bucket prefix, e.g. Hawaiian-Emperor-Hotspot-Volcano-Group/Kilauea/a{path}/sbas
-        prefix = name.format(path=path) if '{path}' in name else f'{name}_{path}'
+        # name may hold the full bucket prefix, e.g. Hawaiian-Emperor-Hotspot-Volcano-Group/Kilauea/a{path:03d}/sbas
+        prefix = name.format(path=path) if '{path' in name else f'{name}_{path}'
         if 'POLYGON' in aoi:
             min_lon, min_lat, max_lon, max_lat = wkt_to_bbox(aoi)
         else:
