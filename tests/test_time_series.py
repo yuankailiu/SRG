@@ -62,3 +62,11 @@ def test_select_dates():
     assert time_series.select_dates(granules, None, None) == granules
     assert time_series.select_dates(granules, '2023-01-20', None) == granules[1:]
     assert time_series.select_dates(granules, '20230112', '2023-01-24') == granules[:2]
+
+
+def test_get_gslc_uris_from_s3(monkeypatch):
+    keys = ['p/GSLC_granules/S1A_IW_RAW__0SDV_20230112T043053_X.zip', 'p/GSLC_granules/gslc_jobs_summary.json']
+    monkeypatch.setattr(
+        time_series.utils, 's3_list_objects', lambda bucket, prefix: {'Contents': [{'Key': k} for k in keys]}
+    )
+    assert time_series.get_gslc_uris_from_s3('b', 'p/GSLC_granules') == [f's3://b/{keys[0]}']
