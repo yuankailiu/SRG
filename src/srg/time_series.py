@@ -30,7 +30,7 @@ def get_gslc_uris_from_s3(bucket: str, prefix: str = '') -> list[str]:
         uris: a list of uris to the zip files
     """
     res = utils.s3_list_objects(bucket, prefix)
-    keys = [item['Key'] for item in res['Contents']]
+    keys = [item['Key'] for item in res['Contents'] if item['Key'].endswith('.zip')]  # skip e.g. gslc_jobs_summary.json
     uris = ['/'.join(['s3://' + bucket, key]) for key in keys]
     return uris
 
